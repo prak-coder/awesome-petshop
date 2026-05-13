@@ -41,6 +41,10 @@ app.use((err, _req, res, _next) => {
 });
 
 await connectDb();
-app.listen(PORT, () => {
-  console.log(`Awesome Pet Shop API http://localhost:${PORT}`);
+// app.listen(PORT, () => {
+//   console.log(`Awesome Pet Shop API http://localhost:${PORT}`);
+// });
+
+app.listen(PORT, "0.0.0.0", () => {
+  console.log(`Awesome Pet Shop API listening on port ${PORT}`);
 });
