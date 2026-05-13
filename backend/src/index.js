@@ -40,11 +40,12 @@ app.use((err, _req, res, _next) => {
   res.status(status).json({ message: err.message || "Server error" });
 });
 
-await connectDb();
-// app.listen(PORT, () => {
-//   console.log(`Awesome Pet Shop API http://localhost:${PORT}`);
-// });
-
+// 1. Start listening on the port immediately so Render sees the app as "Alive"
 app.listen(PORT, "0.0.0.0", () => {
   console.log(`Awesome Pet Shop API listening on port ${PORT}`);
+
+  // 2. Safely connect to the database asynchronously without blocking the port server initialization
+  connectDb()
+    .then(() => console.log("Database connected successfully!"))
+    .catch((err) => console.error("Database connection failed:", err));
 });
